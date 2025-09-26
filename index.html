@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starbucks Menu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://1000logos.net/wp-content/uploads/2017/05/Starbucks-Logo.png') no-repeat center center fixed;
+      background-size: 300px;
+      background-color: #1e3932; /* Starbucks green */
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      background: #00704a;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    header img {
+      width: 50px;
+      height: 50px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    nav {
+      margin: 20px 0;
+    }
+
+    nav button {
+      background: #006241;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: #00a862;
+    }
+
+    .menu-section {
+      display: none;
+      margin: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .menu-section h2 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #fff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://1000logos.net/wp-content/uploads/2017/05/Starbucks-Logo.png" alt="Starbucks Logo">
+    <h1>Starbucks</h1>
+  </header>
+
+  <nav>
+    <button onclick="showMenu('coffee')">Coffee</button>
+    <button onclick="showMenu('tea')">Tea</button>
+    <button onclick="showMenu('bakery')">Bakery</button>
+  </nav>
+
+  <div id="coffee" class="menu-section">
+    <h2>Coffee</h2>
+    <div class="item"><span>Espresso</span><span>₹150</span></div>
+    <div class="item"><span>Americano</span><span>₹180</span></div>
+    <div class="item"><span>Cappuccino</span><span>₹200</span></div>
+    <div class="item"><span>Latte</span><span>₹220</span></div>
+  </div>
+
+  <div id="tea" class="menu-section">
+    <h2>Tea</h2>
+    <div class="item"><span>Green Tea</span><span>₹120</span></div>
+    <div class="item"><span>Chai Latte</span><span>₹150</span></div>
+    <div class="item"><span>Matcha Tea</span><span>₹200</span></div>
+  </div>
+
+  <div id="bakery" class="menu-section">
+    <h2>Bakery</h2>
+    <div class="item"><span>Croissant</span><span>₹100</span></div>
+    <div class="item"><span>Blueberry Muffin</span><span>₹130</span></div>
+    <div class="item"><span>Chocolate Cake</span><span>₹180</span></div>
+  </div>
+
+  <script>
+    function showMenu(category) {
+      let sections = document.querySelectorAll('.menu-section');
+      sections.forEach(section => {
+        section.style.display = 'none';
+      });
+      document.getElementById(category).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
